@@ -3,23 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>夜香 -YAKOU- | 業務用アロマディフューザーレンタル｜キャバクラ・ガールズバー・ホストクラブ向け</title>
-<meta name="description" content="夜業態のためのアロマディフューザーレンタル。月額7,700円（税込）、2週間無料お試し、工事不要。タバコ臭・酒臭対策と高級感ある空間演出で、店舗の第一印象を香りでブランディングします。">
-<meta property="og:title" content="夜香 -YAKOU-｜業務用アロマディフューザーレンタル">
-<meta property="og:description" content="その一瞬の印象を、香りで変える。2週間無料お試し受付中。">
+<title>夜香 -YAKOU-｜業務用アロマディフューザーのレンタル・空間演出</title>
+<meta name="description" content="夜の店舗から飲食店、美容室、ホテル、オフィスまで。業務用アロマディフューザーのレンタルと香りによる空間演出をご提案します。2週間無料お試し、月額7,700円（税込）。">
+<meta name="theme-color" content="#0a0807">
+<meta property="og:title" content="夜香 -YAKOU-｜業務用アロマディフューザーのレンタル">
+<meta property="og:description" content="夜の店舗から一般法人まで。香りで空間を整える業務用アロマディフューザーのレンタル。2週間無料お試し受付中。">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://yakou-lp.vercel.app/">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://yakou-lp.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@500;600;700;800&family=Noto+Sans+JP:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
+    color-scheme:dark;
     --bg:#0a0807;
     --bg-2:#0f0c0a;
     --bg-3:#15110d;
     --bg-card:#13100c;
     --ink:#ece2d2;
     --ink-soft:#9b917e;
-    --ink-faint:#6e6657;
+    --ink-faint:#8b806d;
     --gold:#c8a253;
     --gold-bright:#ecd28d;
     --gold-deep:#9c7c3c;
@@ -42,7 +48,7 @@
     font-weight:300;
     line-height:1.9;
     -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    overflow-x:clip;
     letter-spacing:.02em;
   }
   img{max-width:100%;display:block}
@@ -122,11 +128,11 @@
   .nav-links a.navlink{font-size:.86rem;letter-spacing:.06em;color:var(--ink-soft);transition:color .3s}
   .nav-links a.navlink:hover{color:var(--gold-bright)}
   .nav-cta{padding:12px 26px;font-size:.85rem}
-  .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;width:30px;height:22px;position:relative}
-  .menu-btn span{position:absolute;left:0;height:1.5px;width:100%;background:var(--ink);transition:.3s}
-  .menu-btn span:nth-child(1){top:0}
-  .menu-btn span:nth-child(2){top:10px}
-  .menu-btn span:nth-child(3){top:20px}
+  .menu-btn{display:none;background:none;border:0;color:var(--ink);cursor:pointer;width:44px;height:44px;position:relative}
+  .menu-btn span{position:absolute;left:7px;height:1.5px;width:30px;background:var(--ink);transition:transform .3s,top .3s}
+  .menu-btn span:nth-child(1){top:11px}
+  .menu-btn span:nth-child(2){top:21px}
+  .menu-btn span:nth-child(3){top:31px}
 
   /* ---------- hero ---------- */
   .hero{
@@ -189,8 +195,9 @@
   @keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
 
   /* ---------- reveal ---------- */
-  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  .reveal{opacity:1;transform:none;transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+  .js-ready .reveal{opacity:0;transform:translateY(34px)}
+  .js-ready .reveal.in{opacity:1;transform:none}
   .reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}
 
   /* ---------- problem ---------- */
@@ -271,7 +278,7 @@
   .svc-trust .tcol+.tcol::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:var(--line)}
   .svc-trust .tnum{font-family:var(--serif);font-weight:800;font-size:2rem;line-height:1;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   .svc-trust .tlabel{font-size:.78rem;color:var(--ink-soft);margin-top:10px;letter-spacing:.04em}
-  .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:60px}
+  .svc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:60px}
   .svc-card{
     background:linear-gradient(160deg,var(--bg-3),var(--bg));border:1px solid var(--line);
     padding:44px 36px;position:relative;overflow:hidden;transition:transform .5s,border-color .5s;
@@ -290,14 +297,6 @@
   }
 
   /* ---------- merit ---------- */
-  .merit{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-3) 100%);padding:82px 0}
-  .merit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:38px}
-  .mitem{background:var(--bg);padding:34px 30px;display:flex;flex-direction:column;gap:11px;transition:background .5s}
-  .mitem:hover{background:var(--bg-2)}
-  .mitem .mno{font-family:var(--latin);font-style:italic;font-size:1rem;letter-spacing:.14em;color:var(--gold)}
-  .mitem h3{font-family:var(--serif);font-weight:600;font-size:1.16rem;line-height:1.5;letter-spacing:.04em}
-  .mitem p{font-size:.89rem;color:var(--ink-soft);line-height:1.7}
-
   /* ---------- midband CTA ---------- */
   .midcta{position:relative;text-align:center;padding:110px 0;overflow:hidden;background:var(--bg-2)}
   .midcta .mglow{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(200,162,83,.12),transparent 60%)}
@@ -373,7 +372,7 @@
 
   /* ---------- venues (trusted by) ---------- */
   .venues{background:linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);overflow:hidden}
-  .venues-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+  .venues-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}
   .vitem{
     position:relative;border:1px solid var(--line);background:linear-gradient(160deg,var(--bg-3),var(--bg));
     padding:34px 30px;overflow:hidden;transition:transform .5s,border-color .5s;
@@ -434,6 +433,7 @@
   .fselect option{background:#15110d;color:var(--ink)}
   .ftext{resize:vertical;min-height:120px}
   .finput.err,.fselect.err,.ftext.err{border-color:#c4604b;box-shadow:0 0 0 3px rgba(196,96,75,.12)}
+  .finput[aria-invalid="true"],.fselect[aria-invalid="true"]{border-color:#c4604b}
   .errmsg{display:none;color:#d8826f;font-size:.78rem;margin-top:6px;letter-spacing:.02em}
   .finput.err~.errmsg,.fselect.err~.errmsg,.ftext.err~.errmsg{display:block}
   .form-foot{margin-top:8px}
@@ -463,6 +463,20 @@
   .foot-bottom{border-top:1px solid var(--line);padding-top:28px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   .foot-bottom p{font-size:.78rem;color:var(--ink-faint);letter-spacing:.04em}
 
+  /* ---------- business and legal information ---------- */
+  .business-info{background:var(--bg-2)}
+  .business-card,.legal-card{max-width:900px;margin:44px auto 0;padding:36px 40px;border:1px solid var(--line);background:linear-gradient(160deg,var(--bg-3),var(--bg))}
+  .business-list{display:grid;grid-template-columns:180px 1fr;border-top:1px solid var(--line)}
+  .business-list dt,.business-list dd{padding:17px 12px;border-bottom:1px solid var(--line);font-size:.95rem}
+  .business-list dt{color:var(--gold-bright);font-weight:500}
+  .business-list dd{color:var(--ink-soft)}
+  .legal{background:var(--bg)}
+  .legal-card h3{font-family:var(--serif);font-size:1.2rem;margin:28px 0 10px;color:var(--ink)}
+  .legal-card h3:first-child{margin-top:0}
+  .legal-card p,.legal-card li{color:var(--ink-soft);font-size:.92rem;line-height:1.9}
+  .legal-card ul{padding-left:1.3em;margin:12px 0}
+  .legal-card a{color:var(--gold-bright);text-decoration:underline;text-underline-offset:3px}
+
   /* ---------- floating mobile cta ---------- */
   .float-cta{
     position:fixed;left:16px;right:16px;bottom:16px;z-index:90;display:none;
@@ -470,6 +484,22 @@
   }
   .float-cta.show{transform:translateY(0)}
   .float-cta .btn{width:100%;box-shadow:0 14px 40px -10px rgba(0,0,0,.8),0 14px 40px -16px rgba(200,162,83,.6)}
+
+  /* ---------- accessibility and finishing ---------- */
+  html{scroll-padding-top:92px}
+  section[id]{scroll-margin-top:92px}
+  a,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold-bright);outline-offset:4px}
+  .finput:focus-visible,.fselect:focus-visible,.ftext:focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px}
+  .skip-link{position:fixed;top:12px;left:12px;z-index:200;transform:translateY(-160%);padding:12px 18px;background:var(--gold-bright);color:#1a1206;font-weight:700}
+  .skip-link:focus{transform:translateY(0)}
+  .btn{min-height:52px}
+  .nav-links.mobile-open{max-height:calc(100svh - 80px);overflow:auto}
+  .faq-a[inert]{visibility:hidden}
+  .faq-a:not([inert]){visibility:visible}
+  .float-cta{bottom:max(16px,env(safe-area-inset-bottom))}
+  .float-cta .btn{min-height:54px}
+  @media(hover:none){.svc-card:hover,.vitem:hover{transform:none}.svc-card:hover::before,.vitem:hover::before{transform:scaleX(0)}}
 
   /* ---------- responsive ---------- */
   @media(max-width:1024px){
@@ -481,29 +511,28 @@
     .pitem:last-child{grid-column:1 / -1}
   }
   @media(max-width:900px){
-    /* Merit: 6項目→2列(2×3)。割り切れるため空セルなし */
-    .merit-grid{grid-template-columns:repeat(2,1fr)}
-    .svc-grid{grid-template-columns:repeat(2,1fr)}
     .venues-grid{grid-template-columns:repeat(2,1fr)}
     .effect-layout{grid-template-columns:1fr;gap:48px}
     .effect-visual{aspect-ratio:16/11;max-width:520px}
     .contact-grid{grid-template-columns:1fr;gap:48px}
-    .nav-links{display:none}
-    .menu-btn{display:block}
+    .nav-links{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(8,6,5,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:14px 24px 28px;align-items:stretch}
+    .menu-btn{display:none}
+    html.js-enabled .nav-links{display:none}
+    html.js-enabled .menu-btn{display:block}
     .nav-links.mobile-open{
       display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;
       gap:0;background:rgba(8,6,5,.97);backdrop-filter:blur(16px);border-top:1px solid var(--line);
       padding:14px 24px 28px;align-items:stretch;
     }
-    .nav-links.mobile-open a.navlink{padding:16px 0;border-bottom:1px solid var(--line);width:100%}
-    .nav-links.mobile-open .nav-cta{margin-top:18px;width:100%;text-align:center}
+    html.js-enabled .nav-links.mobile-open{display:flex}
+    .nav-links a.navlink{padding:16px 0;border-bottom:1px solid var(--line);width:100%}
+    .nav-links .nav-cta{margin-top:18px;width:100%;text-align:center}
   }
   @media(max-width:680px){
     .section{padding:84px 0}
-    /* Problem/Merit: 1列。最終カードのスパン指定をリセット */
+    /* Smaller screens: stack cards and form fields. */
     .problem-grid{grid-template-columns:1fr}
     .pitem:last-child{grid-column:auto}
-    .merit-grid{grid-template-columns:1fr}
     .svc-grid{grid-template-columns:1fr}
     .venues-grid{grid-template-columns:1fr;gap:14px}
     .reassure{padding:48px 0}
@@ -527,6 +556,10 @@
     .fstep{grid-template-columns:50px 1fr;gap:20px}
     .fnum{width:50px;height:50px;font-size:1.2rem}
     .foot-top{flex-direction:column}
+    .business-card,.legal-card{padding:28px 22px}
+    .business-list{grid-template-columns:1fr}
+    .business-list dt{padding-bottom:2px;border-bottom:0}
+    .business-list dd{padding-top:4px}
   }
   @media(prefers-reduced-motion:reduce){
     *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -536,6 +569,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">本文へスキップ</a>
 
 <!-- ============ HEADER ============ -->
 <header id="header">
@@ -544,23 +578,25 @@
       <span class="jp">夜香</span>
       <span class="en">Y A K O U</span>
     </a>
-    <nav class="nav-links" id="navLinks">
+    <nav class="nav-links" id="navLinks" aria-label="メインナビゲーション">
       <a href="#problem" class="navlink">課題</a>
       <a href="#effect" class="navlink">香りの効果</a>
-      <a href="#reasons" class="navlink">選ばれる理由</a>
+      <a href="#reasons" class="navlink">夜の店舗へ</a>
+      <a href="#venues" class="navlink">対応業態</a>
       <a href="#service" class="navlink">サービス</a>
       <a href="#flow" class="navlink">導入の流れ</a>
       <a href="#price" class="navlink">料金</a>
       <a href="#contact" class="btn btn-primary nav-cta">無料で試してみる</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="メニューを開く" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header>
 
+<main id="main">
 <!-- ============ HERO ============ -->
 <section class="hero" id="hero">
   <div class="hero-glow"></div>
-  <canvas id="scent"></canvas>
+  <canvas id="scent" aria-hidden="true"></canvas>
   <div class="hero-vignette"></div>
   <div class="hero-inner">
     <p class="hero-tag">Scent Branding for the Night</p>
@@ -568,8 +604,8 @@
       <span class="l l1">その一瞬の印象を、</span>
       <span class="l l2"><span class="accent gold-text">香り</span>で変える。</span>
     </h1>
-    <p class="hero-sub"><span class="biz">夜の空間</span>を演出する、業務用アロマディフューザー レンタル</p>
-    <p class="hero-sub">ナイトビジネスのための、香りのブランディング。</p>
+    <p class="hero-sub"><span class="biz">店舗・施設の空間</span>を演出する、業務用アロマディフューザーのレンタル</p>
+    <p class="hero-sub">夜の店舗から、飲食店・美容室・ホテル・オフィスまで。</p>
     <div class="hero-trial"><span class="pulse"></span>2週間 無料お試し 受付中</div>
     <div class="hero-cta">
       <a href="#contact" class="btn btn-primary">無料で試してみる <span class="arrow">→</span></a>
@@ -585,14 +621,14 @@
     <div class="problem-head reveal">
       <p class="eyebrow">Problem</p>
       <h2 class="h-sec">最高の接客も、<br><em>最初の数秒の空気</em>には敵わない。</h2>
-      <p class="lead">扉を開けた瞬間に流れ込む空気が、お客様の期待値を決めます。内装や接客に投資しても、こもった臭いひとつでその印象は静かに崩れてしまう——夜の店舗ほど、空気は無視できません。</p>
+      <p class="lead">入口をくぐったときの空気も、空間の印象をつくる要素のひとつ。香りを内装や接客と調和させ、店舗・施設らしい雰囲気づくりに役立てます。</p>
     </div>
     <div class="problem-grid reveal d1">
-      <div class="pitem"><span class="qx">01</span><p>店内にタバコ臭が残る</p><span class="sub">換気だけでは抜けきらない、染みついた臭い。</span></div>
-      <div class="pitem"><span class="qx">02</span><p>お酒や生活臭が気になる</p><span class="sub">アルコールやおしぼり、空調が混ざった独特の匂い。</span></div>
-      <div class="pitem"><span class="qx">03</span><p>高級感を演出したい</p><span class="sub">単価に見合う「格」を、空間からも伝えたい。</span></div>
-      <div class="pitem"><span class="qx">04</span><p>他店との差別化を図りたい</p><span class="sub">内装や価格以外で、選ばれる理由が欲しい。</span></div>
-      <div class="pitem"><span class="qx">05</span><p>記憶に残る店舗にしたい</p><span class="sub">「また行きたい」と思い出してもらえる一軒へ。</span></div>
+      <div class="pitem"><span class="qx">01</span><p>こもったにおいが気になる</p><span class="sub">換気や清掃とあわせ、空間の印象を整えたい。</span></div>
+      <div class="pitem"><span class="qx">02</span><p>空間に統一感を持たせたい</p><span class="sub">内装やサービスに合う香りを取り入れたい。</span></div>
+      <div class="pitem"><span class="qx">03</span><p>上質な雰囲気を演出したい</p><span class="sub">お客様を迎える場所に、心地よい印象を添えたい。</span></div>
+      <div class="pitem"><span class="qx">04</span><p>施設らしさを表現したい</p><span class="sub">視覚や接客とともに、香りも空間づくりに活かしたい。</span></div>
+      <div class="pitem"><span class="qx">05</span><p>香りの導入方法を相談したい</p><span class="sub">設置場所や香りの選び方から相談したい。</span></div>
     </div>
     <p class="problem-bridge reveal d2">そのすべてに、<span class="gold-text">香り</span>という答えを。</p>
   </div>
@@ -609,19 +645,19 @@
         <div class="ev-rings"><span></span><span></span><span></span></div>
         <div class="ev-label">
           <div class="en">The Air Speaks First.</div>
-          <div class="jp">人は、目で見るより先に、空気で店を判断する。</div>
+          <div class="jp">目に見えない空気も、空間の印象をつくる。</div>
         </div>
       </div>
       <div class="reveal d1">
         <p class="eyebrow">The Power of Scent</p>
-        <h2 class="h-sec">香りは、最も早く<br>記憶に届くおもてなし。</h2>
-        <p class="lead" style="margin-bottom:34px">嗅覚は、感情や記憶を司る脳へ直接つながる唯一の感覚。だからこそ香りは、言葉より速く印象を残し、心地よさと「格」を空間そのものに与えます。</p>
+        <h2 class="h-sec">香りで、空間の印象に<br>もうひとつの奥行きを。</h2>
+        <p class="lead" style="margin-bottom:34px">香りは、空間の印象や過ごし方を考える際のひとつの要素です。内装や接客、施設の用途に合わせて選ぶことで、目指す雰囲気づくりを支えます。</p>
         <div class="effect-list">
-          <div class="efrow"><span class="no">01</span><div><h3>第一印象の向上</h3><p>入店した瞬間に、清潔感と上質さが伝わる。</p></div></div>
-          <div class="efrow"><span class="no">02</span><div><h3>居心地の向上</h3><p>滞在時間を心地よく演出し、長居したくなる空間に。</p></div></div>
-          <div class="efrow"><span class="no">03</span><div><h3>店舗イメージの向上</h3><p>内装や接客と調和し、世界観を一段引き上げる。</p></div></div>
-          <div class="efrow"><span class="no">04</span><div><h3>ブランド価値の向上</h3><p>「この店の香り」が、唯一無二の資産になる。</p></div></div>
-          <div class="efrow"><span class="no">05</span><div><h3>記憶に残る空間づくり</h3><p>香りの記憶が、再来店のきっかけを生む。</p></div></div>
+          <div class="efrow"><span class="no">01</span><div><h3>迎える空間の印象づくり</h3><p>入口や受付など、お客様を迎える場所に香りを添える。</p></div></div>
+          <div class="efrow"><span class="no">02</span><div><h3>過ごしやすさへの配慮</h3><p>施設の用途や利用時間をふまえ、香りの強さを相談する。</p></div></div>
+          <div class="efrow"><span class="no">03</span><div><h3>内装との調和</h3><p>色や素材、接客の雰囲気に合う香りを選ぶ。</p></div></div>
+          <div class="efrow"><span class="no">04</span><div><h3>施設らしさの表現</h3><p>目指す空間のイメージに合わせて香りを検討する。</p></div></div>
+          <div class="efrow"><span class="no">05</span><div><h3>印象に残る空間づくり</h3><p>視覚や音とともに、香りも空間演出の一部として活用する。</p></div></div>
         </div>
       </div>
     </div>
@@ -634,18 +670,15 @@
 <section class="section reasons" id="reasons">
   <div class="wrap">
     <div class="reveal center" style="max-width:760px;margin:0 auto">
-      <p class="eyebrow center">Why Night Business</p>
-      <h2 class="h-sec">なぜ夜業態で、<br>香りが選ばれるのか。</h2>
-      <p class="lead">薄暗い照明、密度の高い接客、長い滞在時間——夜の店舗には、昼間とは違う「空気の課題」と「演出の可能性」があります。だから今、香りが選ばれています。</p>
+      <p class="eyebrow center">For Night Venues</p>
+      <h2 class="h-sec">夜の店舗に合わせた、<br>香りの空間演出。</h2>
+      <p class="lead">店内の雰囲気や営業スタイルに合わせ、香りの方向性や設置についてご相談いただけます。香りは換気・清掃など基本的な環境対策とあわせてご検討ください。</p>
     </div>
     <div class="reasons-grid">
-      <div class="ritem reveal d1"><span class="rno">01</span><h3>タバコ臭対策</h3><p>染みついた煙の臭いを上書きし、入店した瞬間から清潔感のある空気に。換気だけでは届かない悩みに応えます。</p><span class="rtag">For a clean first breath</span></div>
-      <div class="ritem reveal d2"><span class="rno">02</span><h3>酒臭対策</h3><p>アルコールやおしぼり、空調が混ざった独特のにおいを和らげ、長時間でも心地よい空間を保ちます。</p><span class="rtag">Comfort that lasts</span></div>
-      <div class="ritem reveal d3"><span class="rno">03</span><h3>高級感の演出</h3><p>照明や内装と香りが調和し、客単価に見合う「格」を空間そのものに付与。価格に説得力が生まれます。</p><span class="rtag">An air of luxury</span></div>
-      <div class="ritem reveal d1"><span class="rno">04</span><h3>女性スタッフからの評価向上</h3><p>働く環境の心地よさは、定着率とモチベーションに直結。良い空気は、良いスタッフを引き留めます。</p><span class="rtag">A place they want to stay</span></div>
-      <div class="ritem reveal d2"><span class="rno">05</span><h3>他店との差別化</h3><p>内装や価格では真似できる。けれど「この店の香り」は唯一無二。記憶に残る独自の世界観をつくります。</p><span class="rtag">Unmistakably yours</span></div>
-      <div class="ritem reveal d3"><span class="rno">06</span><h3>SNS投稿時の空間価値向上</h3><p>写真や動画には香りは写らない。けれど整った空気は、表情も雰囲気も格上げし、投稿の「映え」を底上げします。</p><span class="rtag">Worth posting</span></div>
-      <div class="ritem reveal d1"><span class="rno">07</span><h3>リピート来店のきっかけづくり</h3><p>香りの記憶は、ふとした瞬間に店を思い出させます。「また行きたい」を生む、感情に届く仕掛けに。</p><span class="rtag">Reasons to return</span></div>
+      <div class="ritem reveal d1"><span class="rno">01</span><h3>香りの方向性を相談</h3><p>店内の広さや換気、内装、営業スタイルを伺い、香りの方向性を一緒に検討します。</p><span class="rtag">Scent consultation</span></div>
+      <div class="ritem reveal d2"><span class="rno">02</span><h3>空間の世界観に調和</h3><p>照明や家具、接客の雰囲気に合わせ、目指す空間の印象に香りを添えます。</p><span class="rtag">Made for your space</span></div>
+      <div class="ritem reveal d3"><span class="rno">03</span><h3>香りの強さを調整</h3><p>感じ方には個人差があります。営業中の環境に合わせ、香り方を確認しながら調整します。</p><span class="rtag">A considered balance</span></div>
+      <div class="ritem reveal d1"><span class="rno">04</span><h3>店舗らしさを表現</h3><p>お店が大切にする雰囲気や過ごし方を伺い、香りを空間演出に活用します。</p><span class="rtag">Your own atmosphere</span></div>
     </div>
   </div>
 </section>
@@ -657,99 +690,72 @@
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow center">Service</p>
-      <h2 class="h-sec">設置から運用まで、<br>香りのすべてをお任せください。</h2>
-      <p class="lead">店舗の規模や雰囲気に合わせて、最適な一台と香りをご提案。導入後も継続してサポートします。</p>
+      <h2 class="h-sec">機器のレンタルから、<br>香りの運用まで。</h2>
+      <p class="lead">業務用アロマディフューザーのレンタルと、店舗・施設に合わせた香りによる空間演出をご案内します。</p>
     </div>
     <div class="svc-origin reveal d1">
       <span class="quote">“</span>
-      <p class="lead-stmt"><span class="gold-text">夜香</span>は、ナイトビジネスへの提案経験をもとに生まれた、<br>香りのブランディングサービスです。</p>
-      <p class="sub">「換気してもタバコ臭が抜けない」「お酒の匂いが気になる」「内装にはこだわったのに、もう一歩"格"が出ない」——夜の店舗を回るほど、同じ声を聞いてきました。客単価の高い業態ほど、扉を開けた瞬間の空気が売上を左右します。だから夜香は、ただ良い香りを置くのではなく、お店の世界観・客層・営業スタイルまで踏まえてご提案。市販の芳香剤では出せない<span class="em">業務用の拡散力でタバコ臭・酒臭を上書き</span>し、他店と差がつく"店の格"を、香りから引き上げます。</p>
+      <p class="lead-stmt"><span class="gold-text">夜香</span>は、業務用アロマディフューザーのレンタルと<br>香りによる空間演出を行うサービスです。</p>
+      <p class="sub">夜の店舗を中心に、飲食店・美容室・ホテル・オフィスなど、店舗や施設の用途に合わせた香りをご提案します。機器の設置や香りの調整、運用方法についてもご相談いただけます。においが気になる場合は、換気・清掃などの基本対策とあわせてご検討ください。</p>
       <div class="svc-trust">
         <div class="tcol"><div class="tnum">2週間</div><div class="tlabel">まるごと無料お試し</div></div>
         <div class="tcol"><div class="tnum">0円</div><div class="tlabel">初期費用・工事費</div></div>
-        <div class="tcol"><div class="tnum">夜業態</div><div class="tlabel">特化の香り提案</div></div>
+        <div class="tcol"><div class="tnum">多業態</div><div class="tlabel">店舗・施設に対応</div></div>
       </div>
     </div>
     <div class="svc-grid">
       <div class="svc-card reveal d1">
         <div class="svc-ic"><svg viewBox="0 0 48 48"><rect x="14" y="8" width="20" height="32" rx="4"/><path d="M24 8V4M19 16h10M19 22h10"/><circle cx="24" cy="32" r="3"/></svg></div>
-        <h3>業務用ディフューザー設置</h3>
-        <p>煙や酒の匂いがこもりやすい店内でも、香りがムラなく端まで行き渡る業務用パワー。電源コード式・工事不要で、コンセントに挿すだけ。営業を止めずに導入できます。</p>
+        <h3>業務用ディフューザー</h3>
+        <p>業務用アロマディフューザーを月額レンタルでご利用いただけます。電源コード式で、コンセントがあれば設置できます。</p>
       </div>
       <div class="svc-card reveal d2">
         <div class="svc-ic"><svg viewBox="0 0 48 48"><path d="M24 6C16 14 12 20 12 28a12 12 0 0024 0c0-8-4-14-12-22z"/><path d="M24 34a6 6 0 01-6-6"/></svg></div>
-        <h3>店舗の"格"に合わせた香り提案</h3>
-        <p>客層・客単価・お店の世界観をヒアリングし、最適な香りと拡散量をご提案。「高級感を出したい」「他店と差をつけたい」——その狙いに合わせて、お店の格を上げる一香を一緒に選びます。</p>
+        <h3>空間に合わせた香りの提案</h3>
+        <p>店舗・施設の用途や内装、目指す雰囲気を伺い、香りの方向性や強さを一緒に検討します。</p>
       </div>
       <div class="svc-card reveal d3">
         <div class="svc-ic"><svg viewBox="0 0 48 48"><path d="M8 24a16 16 0 0132 0"/><path d="M40 24a16 16 0 01-32 0"/><path d="M30 14l4-4M18 34l-4 4"/></svg></div>
-        <h3>香料交換対応</h3>
-        <p>香りが切れる前に定期交換でお届け。季節やイベントに合わせた香りの切り替えにも柔軟に対応します。</p>
+        <h3>香料交換</h3>
+        <p>香りが切れる前に定期交換でお届けします。季節やイベントに合わせた香りの切り替えにも対応します。</p>
       </div>
       <div class="svc-card reveal d1">
         <div class="svc-ic"><svg viewBox="0 0 48 48"><path d="M24 4l4 8 9 1-6.5 6.5L32 28l-8-4-8 4 1.5-8.5L11 13l9-1z"/><path d="M24 32v12M18 40h12"/></svg></div>
-        <h3>運用サポート</h3>
-        <p>香りの強さ調整や設置場所のご相談まで、専任スタッフが継続フォロー。導入後も「ちょうどいい」を保ち続けます。</p>
-      </div>
-      <div class="svc-card reveal d2">
-        <div class="svc-ic"><svg viewBox="0 0 48 48"><rect x="8" y="14" width="32" height="22" rx="3"/><path d="M16 14V10a8 8 0 0116 0v4M22 25h4"/></svg></div>
-        <h3>簡単設置</h3>
-        <p>面倒な工事や配線は不要。コンセントに挿すだけで完了。営業の合間を縫って、その日のうちに香りを立ち上げられます。</p>
-      </div>
-      <div class="svc-card reveal d3">
-        <div class="svc-ic"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><path d="M24 14v10l7 4"/></svg></div>
-        <h3>続けやすい月額制</h3>
-        <p>初期の大きな投資は不要。月額制のレンタルだから、まずは試して、合わなければやめられる。気軽に始められます。</p>
+        <h3>設置・運用サポート</h3>
+        <p>香りの強さ調整や設置場所のご相談まで、専任スタッフが継続してサポートします。</p>
       </div>
     </div>
     <div class="svc-feats reveal">
+      <span class="chip">業務用レンタル</span>
+      <span class="chip">2週間無料お試し</span>
       <span class="chip">工事不要</span>
       <span class="chip">電源コード式</span>
-      <span class="chip">コンセントがあれば設置可</span>
-      <span class="chip">店内全体に拡散</span>
-      <span class="chip">月額制レンタル</span>
+      <span class="chip">香りの提案・調整</span>
+      <span class="chip">香料の定期交換</span>
+      <span class="chip">月額7,700円（税込）</span>
     </div>
   </div>
 </section>
 
-<!-- ============ MERIT ============ -->
-<section class="section merit" id="merit">
-  <div class="wrap">
-    <div class="reveal center" style="max-width:740px;margin:0 auto">
-      <p class="eyebrow center">Why YAKOU</p>
-      <h2 class="h-sec">導入したその夜から、<br>店の印象が変わる。</h2>
-      <p class="lead">香りひとつで生まれる、お客様とスタッフ、双方への確かな変化。</p>
-    </div>
-    <div class="merit-grid">
-      <div class="mitem reveal d1"><span class="mno">Merit 01</span><h3>入店時の印象向上</h3><p>扉を開けた瞬間の上質な空気が、期待値を引き上げる。</p></div>
-      <div class="mitem reveal d2"><span class="mno">Merit 02</span><h3>タバコ臭・酒臭対策</h3><p>こもりがちな臭いを上書きし、清潔感のある空間へ。</p></div>
-      <div class="mitem reveal d3"><span class="mno">Merit 03</span><h3>高級感の演出</h3><p>香りが内装と調和し、客単価に見合う「格」を添える。</p></div>
-      <div class="mitem reveal d1"><span class="mno">Merit 04</span><h3>女性スタッフからの評価向上</h3><p>働く環境の心地よさが、定着とモチベーションを支える。</p></div>
-      <div class="mitem reveal d2"><span class="mno">Merit 05</span><h3>店舗ブランディング</h3><p>「この店の香り」が記憶に残り、選ばれ続ける理由になる。</p></div>
-      <div class="mitem reveal d3"><span class="mno">Merit 06</span><h3>来店客の印象向上</h3><p>心地よい余韻が、また足を運びたくなる気持ちを育てる。</p></div>
-    </div>
-  </div>
-</section>
-
-<hr class="divider">
-
-<!-- ============ VENUES (Trusted by) ============ -->
+<!-- ============ VENUES ============ -->
 <section class="section venues" id="venues">
   <div class="wrap">
     <div class="reveal center" style="max-width:720px;margin:0 auto">
-      <p class="eyebrow center">Trusted by Night Venues</p>
-      <h2 class="h-sec">こんな店舗に、<br>選ばれています。</h2>
-      <p class="lead">業態によって、香りに求めるものは違います。夜香は、それぞれの空気の課題と世界観に合わせてご提案しています。</p>
+      <p class="eyebrow center">For Every Space</p>
+      <h2 class="h-sec">夜の店舗から、<br>一般法人の空間まで。</h2>
+      <p class="lead">業態や施設の用途に合わせ、香りの方向性をご相談いただけます。導入実績を示すものではなく、対応可能な業態の例です。</p>
     </div>
     <div class="venues-grid">
-      <div class="vitem reveal d1"><span class="ven-no">Venue 01</span><h3>キャバクラ</h3><p>高級感とおもてなしの空気を演出し、客単価に見合う第一印象へ。</p></div>
-      <div class="vitem reveal d2"><span class="ven-no">Venue 02</span><h3>ガールズバー</h3><p>カジュアルでも清潔感のある、居心地のいい空間づくりに。</p></div>
-      <div class="vitem reveal d3"><span class="ven-no">Venue 03</span><h3>ホストクラブ</h3><p>非日常と特別感を香りで強め、記憶に残る一軒へ。</p></div>
-      <div class="vitem reveal d1"><span class="ven-no">Venue 04</span><h3>ラウンジ</h3><p>落ち着いた大人の雰囲気と、上質さを際立たせる香りで。</p></div>
-      <div class="vitem reveal d2"><span class="ven-no">Venue 05</span><h3>BAR</h3><p>お酒の香りを邪魔せず、空間に奥行きと品を添える。</p></div>
-      <div class="vitem reveal d3"><span class="ven-no">Venue 06</span><h3>シーシャバー</h3><p>煙やフレーバーと調和しながら、こもりがちな空気を整える。</p></div>
+      <div class="vitem reveal d1"><span class="ven-no">01</span><h3>キャバクラ・ガールズバー</h3><p>お店が目指す高級感や世界観に合わせた香りをご相談いただけます。</p></div>
+      <div class="vitem reveal d2"><span class="ven-no">02</span><h3>ホストクラブ</h3><p>照明や内装、接客の雰囲気に合う香りの方向性を一緒に検討します。</p></div>
+      <div class="vitem reveal d3"><span class="ven-no">03</span><h3>ラウンジ・クラブ・バー</h3><p>落ち着いた空間や、お酒の香りとの調和を考えたご提案をします。</p></div>
+      <div class="vitem reveal d1"><span class="ven-no">04</span><h3>飲食店</h3><p>料理や飲み物の香りとのバランスを考え、空間演出を検討します。</p></div>
+      <div class="vitem reveal d2"><span class="ven-no">05</span><h3>美容室・サロン</h3><p>施術時間や内装の雰囲気に合わせ、心地よい香りを検討します。</p></div>
+      <div class="vitem reveal d3"><span class="ven-no">06</span><h3>ホテル</h3><p>エントランスや共有スペースなど、場所の用途に合わせてご相談いただけます。</p></div>
+      <div class="vitem reveal d1"><span class="ven-no">07</span><h3>オフィス</h3><p>受付や共有スペースなど、働く環境に合わせた香りをご提案します。</p></div>
+      <div class="vitem reveal d2"><span class="ven-no">08</span><h3>その他の店舗・施設</h3><p>業態や空間のご要望を伺い、導入可否や条件をご案内します。</p></div>
     </div>
-    <p class="venues-foot">その他の夜業態でも、<span class="em">まずはお気軽にご相談ください。</span></p>
+    <p class="venues-foot"><span class="em">まずはお気軽にご相談ください。</span></p>
   </div>
 </section>
 
@@ -759,7 +765,7 @@
 <section class="midcta">
   <div class="mglow"></div>
   <div class="wrap midcta-in reveal">
-    <h2>まずは<span class="gold-text">2週間</span>、<br>あなたの店で香りを試してみませんか。</h2>
+    <h2>まずは<span class="gold-text">2週間</span>、<br>店舗・施設で香りを試してみませんか。</h2>
     <p>費用は一切かかりません。「合わなければやめる」で大丈夫です。</p>
     <a href="#contact" class="btn btn-primary">無料で試してみる <span class="arrow">→</span></a>
   </div>
@@ -771,7 +777,7 @@
     <div class="reveal center" style="max-width:680px;margin:0 auto">
       <p class="eyebrow center">Flow</p>
       <h2 class="h-sec">導入は、4ステップ。</h2>
-      <p class="lead">お問い合わせから運用開始まで、最短でその週のうちに。難しい準備は必要ありません。</p>
+      <p class="lead">お問い合わせ後、店舗・施設の状況を伺いながら、試用から運用開始まで順にご案内します。</p>
     </div>
     <div class="flow-steps reveal d1">
       <div class="flow-line"></div>
@@ -781,15 +787,15 @@
       </div>
       <div class="fstep">
         <div class="fnum">2</div>
-        <div class="fstep-body"><div class="ftag">STEP 02</div><h3>ヒアリング</h3><p>店舗の広さ・客層・雰囲気をお伺いし、最適な香りと拡散プランをご提案します。</p></div>
+        <div class="fstep-body"><div class="ftag">STEP 02</div><h3>ヒアリング</h3><p>店舗・施設の広さや用途、雰囲気を伺い、香りや設置についてご相談します。</p></div>
       </div>
       <div class="fstep">
         <div class="fnum">3</div>
-        <div class="fstep-body"><div class="ftag">STEP 03</div><h3>無料お試し設置</h3><p>ディフューザーを設置し、2週間じっくりお試し。実際の営業で香りの効果を体感いただけます。</p></div>
+        <div class="fstep-body"><div class="ftag">STEP 03</div><h3>無料お試し</h3><p>2週間の無料お試しで、実際の空間に合うかをご確認いただけます。</p></div>
       </div>
       <div class="fstep">
         <div class="fnum">4</div>
-        <div class="fstep-body"><div class="ftag">STEP 04</div><h3>運用開始</h3><p>ご納得いただけたら、月額レンタルで運用スタート。香料交換や調整も継続サポートします。</p></div>
+        <div class="fstep-body"><div class="ftag">STEP 04</div><h3>運用開始</h3><p>継続をご希望の場合は、内容をご確認のうえ月額レンタルを開始します。</p></div>
       </div>
     </div>
   </div>
@@ -813,8 +819,8 @@
   <div class="wrap">
     <div class="reveal">
       <p class="eyebrow center">Free Trial</p>
-      <h2 class="h-sec">まずは、あなたのお店で<br>試してみてください。</h2>
-      <p class="lead">香りは、言葉で説明するより、実際の店内で感じてもらうのがいちばんです。だから、まずは2週間。費用をいただかずにお試しいただけます。</p>
+      <h2 class="h-sec">まずは、店舗・施設で<br>香りをお試しください。</h2>
+      <p class="lead">香りの感じ方は、空間や利用される方によって異なります。まずは2週間、実際の環境でお試しください。</p>
     </div>
     <div class="price-card reveal d1">
       <div class="price-ribbon">気に入った場合のみ、継続でOK</div>
@@ -824,7 +830,7 @@
         <div class="trial-hero">
           <span class="th-label">まずは</span>
           <span class="th-big">2週間 <em>無料</em> お試し</span>
-          <span class="th-sub">実際の営業の中で、香りの効果を体感してください。</span>
+          <span class="th-sub">ご利用予定の空間で香りをお試しいただけます。</span>
         </div>
 
         <div class="price-after">
@@ -844,7 +850,7 @@
           <li><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span>香りの提案・調整</li>
         </ul>
 
-        <p class="price-copy">まずは2週間、実際の営業で香りの効果を体感してください。<br><span class="em">気に入っていただけた場合のみ</span>、そのままご利用を続けていただければ大丈夫です。合わなければ、やめていただいて構いません。</p>
+        <p class="price-copy">まずは2週間、実際の空間で香りをお試しください。<br><span class="em">継続をご希望の場合のみ</span>、内容をご確認のうえ月額レンタルへお進みいただけます。</p>
 
         <div><a href="#contact" class="btn btn-primary">2週間 無料で試してみる <span class="arrow">→</span></a></div>
         <p class="price-note">※ 設置環境や店舗規模により、最適なプランが異なる場合があります。まずはお気軽にご相談ください。</p>
@@ -862,32 +868,25 @@
     </div>
     <div class="faq-list reveal d1">
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span class="qmark">Q</span><span class="qtxt">香りは強すぎませんか？</span><span class="tog"></span></button>
-        <div class="faq-a"><div class="faq-a-in">店舗の広さや換気環境に合わせて、拡散量をきめ細かく調整できます。「ふと感じる程度」から「しっかり香らせたい」まで、ご希望に合わせて最適な強さに整えますのでご安心ください。</div></div>
+        <button class="faq-q" id="faqQuestion01" aria-expanded="false" aria-controls="faqAnswer01"><span class="qmark">Q</span><span class="qtxt">香りは強すぎませんか？</span><span class="tog" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faqAnswer01" role="region" aria-labelledby="faqQuestion01" inert><div class="faq-a-in">香りの感じ方には個人差があります。ご利用環境やご希望を伺い、香りの種類や強さを確認しながら調整します。</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span class="qmark">Q</span><span class="qtxt">工事は必要ですか？</span><span class="tog"></span></button>
-        <div class="faq-a"><div class="faq-a-in">工事は不要です。電源コード式のため、コンセントがあればその場で設置できます。配線や内装の変更も必要なく、営業の合間にすぐ導入いただけます。</div></div>
+        <button class="faq-q" id="faqQuestion02" aria-expanded="false" aria-controls="faqAnswer02"><span class="qmark">Q</span><span class="qtxt">設置に工事は必要ですか？</span><span class="tog" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faqAnswer02" role="region" aria-labelledby="faqQuestion02" inert><div class="faq-a-in">工事は不要です。電源コード式のため、コンセントがあれば設置できます。設置場所などはお問い合わせ時にご相談ください。</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span class="qmark">Q</span><span class="qtxt">香りは選べますか？</span><span class="tog"></span></button>
-        <div class="faq-a"><div class="faq-a-in">はい。店舗のイメージや客層、演出したい雰囲気をお伺いし、最適な香りをご提案します。複数の香りからお試しいただくことも可能ですので、しっくりくる一香を一緒に見つけましょう。</div></div>
+        <button class="faq-q" id="faqQuestion03" aria-expanded="false" aria-controls="faqAnswer03"><span class="qmark">Q</span><span class="qtxt">香りは選べますか？</span><span class="tog" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faqAnswer03" role="region" aria-labelledby="faqQuestion03" inert><div class="faq-a-in">店舗・施設の用途や目指す雰囲気を伺い、香りの方向性をご提案します。お選びいただける香りの種類は、お問い合わせ時にご案内します。</div></div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" aria-expanded="false"><span class="qmark">Q</span><span class="qtxt">無料期間だけでも大丈夫ですか？</span><span class="tog"></span></button>
-        <div class="faq-a"><div class="faq-a-in">もちろんです。2週間の無料お試し後、継続するかどうかは自由にお決めいただけます。お試しだけのご利用でも費用は一切かかりませんので、まずはお気軽に香りを体感してください。</div></div>
+        <button class="faq-q" id="faqQuestion04" aria-expanded="false" aria-controls="faqAnswer04"><span class="qmark">Q</span><span class="qtxt">無料期間だけでも大丈夫ですか？</span><span class="tog" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faqAnswer04" role="region" aria-labelledby="faqQuestion04" inert><div class="faq-a-in">もちろんです。2週間の無料お試し後、継続するかどうかは自由にお決めいただけます。お試しだけのご利用でも費用はかからず、自動継続はありません。機器の返却方法などはお申し込み前にご案内します。</div></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ REASSURE (before contact) ============ -->
-<section class="reassure">
-  <div class="wrap">
-    <div class="reassure-in reveal">
-      <span class="rmark">“</span>
-      <p>まずは<span class="em">2週間</span>。<br>実際の営業の中で、お客様やスタッフの反応を見てみてください。<br>続けるかどうかは、<span class="em">その後に決めていただければ大丈夫</span>です。</p>
-      <span class="rsign">まずは、お気軽に。</span>
+      <div class="faq-item">
+        <button class="faq-q" id="faqQuestion05" aria-expanded="false" aria-controls="faqAnswer05"><span class="qmark">Q</span><span class="qtxt">夜業態以外でも相談できますか？</span><span class="tog" aria-hidden="true"></span></button>
+        <div class="faq-a" id="faqAnswer05" role="region" aria-labelledby="faqQuestion05" inert><div class="faq-a-in">はい。飲食店、美容室・サロン、ホテル、オフィスなどについても、空間の用途やご希望を伺ってご案内します。</div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -902,12 +901,12 @@
     <div class="contact-grid">
       <div class="contact-aside reveal d1">
         <h3>「香りで変わる」を、<br>まずは無料で確かめてください。</h3>
-        <p>ご記入は1分ほど。担当者より折り返しご連絡し、店舗に合わせた香りのプランをご提案します。しつこい営業は一切ありません。</p>
+        <p>店舗・施設の用途やご希望を伺い、香りのプランをご案内します。ご相談のみでもお送りいただけます。</p>
         <div class="contact-points">
           <div class="cpoint"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>2週間の無料お試し（費用ゼロ）</span></div>
-          <div class="cpoint"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>工事不要・コンセントがあれば設置可</span></div>
+          <div class="cpoint"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>初期費用・工事費 0円</span></div>
           <div class="cpoint"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>月額7,700円（税込）のシンプル料金</span></div>
-          <div class="cpoint"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>無理な勧誘・自動継続なし</span></div>
+          <div class="cpoint"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></span><span>継続は任意・自動継続なし</span></div>
         </div>
       </div>
 
@@ -923,40 +922,43 @@
           <!-- 受信メールの件名 -->
           <input type="hidden" name="_subject" value="【夜香LP】新規お問い合わせ">
           <div class="fgroup">
-            <label class="flabel" for="store">店舗名 <span class="req">required</span></label>
-            <input class="finput" type="text" id="store" name="店舗名" placeholder="例）CLUB 夜香" autocomplete="organization">
-            <span class="errmsg">店舗名をご入力ください。</span>
+            <label class="flabel" for="store">店舗・施設名 <span class="req">必須</span></label>
+            <input class="finput" type="text" id="store" name="店舗・施設名" placeholder="例）夜香カフェ" autocomplete="organization" required aria-describedby="storeError">
+            <span class="errmsg" id="storeError">店舗・施設名をご入力ください。</span>
           </div>
           <div class="fgroup row">
             <div class="fgroup">
-              <label class="flabel" for="person">ご担当者名 <span class="req">required</span></label>
-              <input class="finput" type="text" id="person" name="担当者名" placeholder="例）山田 太郎" autocomplete="name">
-              <span class="errmsg">ご担当者名をご入力ください。</span>
+              <label class="flabel" for="person">ご担当者名 <span class="req">必須</span></label>
+              <input class="finput" type="text" id="person" name="担当者名" placeholder="例）山田 太郎" autocomplete="name" required aria-describedby="personError">
+              <span class="errmsg" id="personError">ご担当者名をご入力ください。</span>
             </div>
             <div class="fgroup">
-              <label class="flabel" for="biztype">業態 <span class="req">required</span></label>
-              <select class="fselect" id="biztype" name="業態">
+              <label class="flabel" for="biztype">業態・施設の種類 <span class="req">必須</span></label>
+              <select class="fselect" id="biztype" name="業態・施設の種類" required aria-describedby="biztypeError">
                 <option value="">選択してください</option>
                 <option>キャバクラ</option>
                 <option>ガールズバー</option>
                 <option>ホストクラブ</option>
-                <option>ラウンジ・クラブ</option>
-                <option>スナック・バー</option>
+                <option>ラウンジ・クラブ・バー</option>
+                <option>飲食店</option>
+                <option>美容室・サロン</option>
+                <option>ホテル</option>
+                <option>オフィス</option>
                 <option>その他</option>
               </select>
-              <span class="errmsg">業態をお選びください。</span>
+              <span class="errmsg" id="biztypeError">業態・施設の種類をお選びください。</span>
             </div>
           </div>
           <div class="fgroup row">
             <div class="fgroup">
-              <label class="flabel" for="tel">電話番号 <span class="req">required</span></label>
-              <input class="finput" type="tel" id="tel" name="電話番号" placeholder="例）03-1234-5678" autocomplete="tel">
-              <span class="errmsg">正しい電話番号をご入力ください。</span>
+              <label class="flabel" for="tel">電話番号 <span class="req">必須</span></label>
+              <input class="finput" type="tel" id="tel" name="電話番号" placeholder="例）03-1234-5678" autocomplete="tel" inputmode="tel" required aria-describedby="telError">
+              <span class="errmsg" id="telError">正しい電話番号をご入力ください。</span>
             </div>
             <div class="fgroup">
-              <label class="flabel" for="email">メールアドレス <span class="req">required</span></label>
-              <input class="finput" type="email" id="email" name="email" placeholder="例）info@example.com" autocomplete="email">
-              <span class="errmsg">正しいメールアドレスをご入力ください。</span>
+              <label class="flabel" for="email">メールアドレス <span class="req">必須</span></label>
+              <input class="finput" type="email" id="email" name="email" placeholder="例）info@example.com" autocomplete="email" inputmode="email" required aria-describedby="emailError">
+              <span class="errmsg" id="emailError">正しいメールアドレスをご入力ください。</span>
             </div>
           </div>
           <div class="fgroup">
@@ -966,7 +968,7 @@
           <div class="form-foot">
             <button type="submit" class="btn btn-primary btn-block" id="submitBtn"><span class="btn-label">この内容で無料お試しを申し込む</span> <span class="arrow">→</span></button>
             <p class="form-error" id="formError" role="alert">送信に失敗しました。お手数ですが、時間をおいて再度お試しください。</p>
-            <p class="priv">送信をもって<a href="#">プライバシーポリシー</a>に同意したものとみなします。</p>
+            <p class="priv">入力情報の利用目的と取扱いは<a href="#privacy-policy">プライバシーポリシー</a>をご確認ください。送信にはFormspreeを利用します。</p>
           </div>
         </form>
         <div class="form-success" id="formSuccess">
@@ -979,6 +981,58 @@
   </div>
 </section>
 
+</main>
+
+<!-- ============ BUSINESS INFORMATION ============ -->
+<section class="section business-info" id="business-info">
+  <div class="wrap">
+    <div class="reveal center" style="max-width:720px;margin:0 auto">
+      <p class="eyebrow center">Business Information</p>
+      <h2 class="h-sec">事業案内</h2>
+      <p class="lead">夜香 -YAKOU- の事業内容とお問い合わせ窓口をご案内します。</p>
+    </div>
+    <div class="business-card reveal d1">
+      <dl class="business-list">
+        <dt>屋号</dt><dd>夜香 -YAKOU-</dd>
+        <dt>事業形態</dt><dd>個人事業として運営予定</dd>
+        <dt>事業内容</dt><dd>業務用アロマディフューザーのレンタル及び香りによる空間演出</dd>
+        <dt>お問い合わせ</dt><dd><a href="#contact">お問い合わせフォーム</a>よりご連絡ください。</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRIVACY POLICY ============ -->
+<section class="section legal" id="privacy-policy">
+  <div class="wrap">
+    <div class="reveal center" style="max-width:720px;margin:0 auto">
+      <p class="eyebrow center">Privacy Policy</p>
+      <h2 class="h-sec">プライバシーポリシー</h2>
+    </div>
+    <div class="legal-card reveal d1">
+      <p>夜香 -YAKOU-（以下「当事業者」）は、お問い合わせ時にお預かりする個人情報を、以下のとおり取り扱います。</p>
+      <h3>取得する情報</h3>
+      <p>店舗・施設名、ご担当者名、業態・施設の種類、電話番号、メールアドレス、お問い合わせ内容。</p>
+      <h3>利用目的</h3>
+      <ul>
+        <li>お問い合わせ・ご相談への回答</li>
+        <li>無料お試しやサービス内容のご案内、実施に関する連絡</li>
+        <li>サービス提供・運用に必要な連絡および対応</li>
+      </ul>
+      <h3>フォームサービスの利用</h3>
+      <p>お問い合わせフォームの送信処理にはFormspreeを利用しています。入力情報は送信時に同サービスを経由します。サービス提供者における保存場所、保存期間、国外での取扱い等は、利用設定と最新のサービス条件を確認したうえで公開前に確定します。</p>
+      <h3>第三者提供・委託</h3>
+      <p>法令に基づく場合を除き、ご本人の同意なく個人情報を第三者に提供しません。利用目的の達成に必要な範囲で取扱いを委託する場合は、委託先を適切に監督します。</p>
+      <h3>安全管理と開示等の請求</h3>
+      <p>個人情報への不正アクセス、漏えい、滅失、毀損を防ぐため、適切な安全管理に努めます。保有個人データの開示、訂正、利用停止等のご請求は、お問い合わせフォームからご連絡ください。本人確認の方法や手続の詳細は、個別にご案内します。</p>
+      <h3>アクセス解析・Cookie</h3>
+      <p>現行ページのHTMLにはアクセス解析ツールを設置していません。Webフォントの表示にはGoogle Fontsを利用しています。</p>
+      <h3>お問い合わせ窓口・改定</h3>
+      <p>本ポリシーに関するお問い合わせは、<a href="#contact">お問い合わせフォーム</a>よりご連絡ください。法令やサービス内容の変更に応じて本ポリシーを見直します。</p>
+    </div>
+  </div>
+</section>
+
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -986,31 +1040,31 @@
       <div class="foot-brand">
         <div class="jp">夜香</div>
         <div class="en">Y A K O U</div>
-        <p>夜の店舗のための、香りのブランディング。空気を整え、印象を変え、記憶に残る一軒へ。業務用アロマディフューザー レンタルサービス。</p>
+        <p>夜の店舗から一般法人まで。業務用アロマディフューザーのレンタルと、香りによる空間演出。</p>
       </div>
       <div class="foot-nav">
         <div class="foot-col">
           <h5>Menu</h5>
           <a href="#problem">課題</a>
           <a href="#effect">香りの効果</a>
-          <a href="#reasons">選ばれる理由</a>
+          <a href="#reasons">夜の店舗へのご提案</a>
           <a href="#venues">対応業態</a>
           <a href="#service">サービス</a>
           <a href="#flow">導入の流れ</a>
           <a href="#price">料金</a>
+          <a href="#business-info">事業案内</a>
         </div>
         <div class="foot-col">
           <h5>Support</h5>
           <a href="#faq">よくある質問</a>
           <a href="#contact">無料お試し申込</a>
-          <a href="#">プライバシーポリシー</a>
-          <a href="#">特定商取引法に基づく表記</a>
+          <a href="#privacy-policy">プライバシーポリシー</a>
         </div>
       </div>
     </div>
     <div class="foot-bottom">
       <p>&copy; 2026 YAKOU Aroma. All rights reserved.</p>
-      <p>業務用アロマディフューザー レンタル｜キャバクラ・ガールズバー・ホストクラブ向け</p>
+      <p>夜香 -YAKOU-｜業務用アロマディフューザーのレンタル</p>
     </div>
   </div>
 </footer>
@@ -1024,6 +1078,7 @@
 (function(){
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.documentElement.classList.add("js-enabled");
 
   /* ---- header scroll state ---- */
   var header = document.getElementById("header");
@@ -1036,6 +1091,7 @@
     var contactTop = contactSec.getBoundingClientRect().top;
     var show = y > window.innerHeight * 0.7 && contactTop > window.innerHeight * 0.4;
     floatCta.classList.toggle("show", show);
+    floatCta.inert = !show;
   }
   window.addEventListener("scroll", onScroll, {passive:true});
   onScroll();
@@ -1043,20 +1099,38 @@
   /* ---- mobile menu ---- */
   var menuBtn = document.getElementById("menuBtn");
   var navLinks = document.getElementById("navLinks");
+  function setMenuOpen(open, restoreFocus){
+    navLinks.classList.toggle("mobile-open", open);
+    menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+    menuBtn.setAttribute("aria-label", open ? "メニューを閉じる" : "メニューを開く");
+    if(restoreFocus) menuBtn.focus();
+  }
   menuBtn.addEventListener("click", function(){
-    navLinks.classList.toggle("mobile-open");
+    setMenuOpen(menuBtn.getAttribute("aria-expanded") !== "true");
   });
   navLinks.querySelectorAll("a").forEach(function(a){
-    a.addEventListener("click", function(){ navLinks.classList.remove("mobile-open"); });
+    a.addEventListener("click", function(){ setMenuOpen(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && menuBtn.getAttribute("aria-expanded") === "true") setMenuOpen(false, true);
+  });
+  window.addEventListener("resize", function(){
+    if(window.innerWidth > 900) setMenuOpen(false);
   });
 
   /* ---- reveal on scroll ---- */
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
-    });
-  }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
-  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  var revealItems = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+      });
+    }, {threshold:0.12, rootMargin:"0px 0px -8% 0px"});
+    revealItems.forEach(function(el){ io.observe(el); });
+    document.documentElement.classList.add("js-ready");
+  } else {
+    revealItems.forEach(function(el){ el.classList.add("in"); });
+  }
 
   /* ---- faq accordion ---- */
   document.querySelectorAll(".faq-q").forEach(function(btn){
@@ -1065,6 +1139,7 @@
       var ans = item.querySelector(".faq-a");
       var open = item.classList.toggle("open");
       btn.setAttribute("aria-expanded", open ? "true" : "false");
+      ans.inert = !open;
       ans.style.maxHeight = open ? ans.scrollHeight + "px" : null;
     });
   });
@@ -1083,7 +1158,11 @@
   var btnLabelDefault = btnLabel ? btnLabel.textContent : "";
 
   function byId(id){ return document.getElementById(id); }
-  function setErr(el, on){ if(el) el.classList.toggle("err", on); }
+  function setErr(el, on){
+    if(!el) return;
+    el.classList.toggle("err", on);
+    el.setAttribute("aria-invalid", on ? "true" : "false");
+  }
 
   function setSubmitting(on){
     if(!submitBtn) return;
@@ -1103,7 +1182,9 @@
     setErr(store, !store.value.trim()); if(!store.value.trim()) ok=false;
     setErr(person, !person.value.trim()); if(!person.value.trim()) ok=false;
     setErr(biztype, !biztype.value); if(!biztype.value) ok=false;
-    var telOk = /^[0-9\-+()\s]{8,}$/.test(tel.value.trim());
+    var telValue = tel.value.trim();
+    var telDigits = telValue.replace(/\D/g, "").length;
+    var telOk = /^[0-9\-+()\s]+$/.test(telValue) && telDigits >= 8 && telDigits <= 15;
     setErr(tel, !telOk); if(!telOk) ok=false;
     var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
     setErr(email, !mailOk); if(!mailOk) ok=false;
@@ -1156,18 +1237,19 @@
     var canvas = document.getElementById("scent");
     var ctx = canvas.getContext("2d");
     var W,H,particles,raf;
-    var COUNT = window.innerWidth < 680 ? 26 : 46;
+    var COUNT = window.innerWidth < 680 ? 22 : 38;
+    var pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
     function resize(){
-      W = canvas.width = canvas.offsetWidth * devicePixelRatio;
-      H = canvas.height = canvas.offsetHeight * devicePixelRatio;
+      W = canvas.width = canvas.offsetWidth * pixelRatio;
+      H = canvas.height = canvas.offsetHeight * pixelRatio;
     }
     function rand(a,b){ return a + Math.random()*(b-a); }
     function makeP(){
       return {
         x: rand(0,W),
         y: rand(0,H),
-        r: rand(0.6,2.4)*devicePixelRatio,
-        sp: rand(0.12,0.5)*devicePixelRatio,
+        r: rand(0.6,2.4)*pixelRatio,
+        sp: rand(0.12,0.5)*pixelRatio,
         sway: rand(0.4,1.4),
         ph: rand(0,Math.PI*2),
         a: rand(0.06,0.34)
@@ -1212,3 +1294,4 @@
 </script>
 </body>
 </html>
+
